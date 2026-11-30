@@ -1,0 +1,3 @@
+# Игнорировать документацию в статистике языков
+*.md linguist-documentation
+docs/* linguist-documentation
