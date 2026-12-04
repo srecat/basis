@@ -21,3 +21,8 @@ lab04:
 	@echo "=== Running Lab 04: Shell Capstone ==="
 	@bash labs/04-shell-capstone/tests/run-tests.sh
 	@echo "✅ Done."
+
+lab05:
+	@echo "=== Running Lab 05: iptables Filter ==="
+	@bash labs/05-iptables-filter/verify.sh | tee labs/05-iptables-filter/expected/output.txt
+	@echo "✅ Done."
