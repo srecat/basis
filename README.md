@@ -8,7 +8,7 @@
 - [x] 03. Shell Advanced
 - [x] 04. Shell Capstone
 - [x] 05. iptables Filter
-- [ ] 06. iptables NAT
+- [x] 06. iptables NAT
 - [ ] 07. SSH MFA
 - [ ] 08. Chrony NTP
 - [ ] 09. FTPS TLS

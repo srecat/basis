@@ -26,3 +26,8 @@ lab05:
 	@echo "=== Running Lab 05: iptables Filter ==="
 	@bash labs/05-iptables-filter/verify.sh | tee labs/05-iptables-filter/expected/output.txt
 	@echo "✅ Done."
+
+lab06:
+	@echo "=== Running Lab 06: iptables NAT ==="
+	@bash labs/06-iptables-nat/verify.sh | tee labs/06-iptables-nat/expected/output.txt
+	@echo "✅ Done."
