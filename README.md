@@ -9,7 +9,7 @@
 - [x] 04. Shell Capstone
 - [x] 05. iptables Filter
 - [x] 06. iptables NAT
-- [ ] 07. SSH MFA
+- [x] 07. SSH MFA
 - [ ] 08. Chrony NTP
 - [ ] 09. FTPS TLS
 - [ ] 10. DNS BIND9
