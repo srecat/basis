@@ -11,7 +11,7 @@
 - [x] 06. iptables NAT
 - [x] 07. SSH MFA
 - [x] 08. Chrony NTP
-- [ ] 09. FTPS TLS
+- [x] 09. FTPS TLS
 - [ ] 10. DNS BIND9
 - [ ] 11. Samba Fileserver
 - [ ] 12. DMZ Architecture
