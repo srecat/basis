@@ -12,7 +12,7 @@
 - [x] 07. SSH MFA
 - [x] 08. Chrony NTP
 - [x] 09. FTPS TLS
-- [ ] 10. DNS BIND9
+- [x] 10. DNS BIND9
 - [ ] 11. Samba Fileserver
 - [ ] 12. DMZ Architecture
 
