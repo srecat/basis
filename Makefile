@@ -1,11 +1,7 @@
-.PHONY: lab01 clean
-
 lab01:
 	@echo "=== Running Lab 01: Shell Basics ==="
 	@bash labs/01-shell-basics/run.sh | tee labs/01-shell-basics/expected/output.txt
-
-clean:
-	@rm -f labs/01-shell-basics/expected/output.txt
+	@echo "✅ Done."
 
 lab02:
 	@echo "=== Running Lab 02: Control Flow ==="
@@ -29,8 +25,11 @@ lab05:
 
 lab06:
 	@echo "=== Running Lab 06: iptables NAT ==="
-	@bash labs/06-iptables-nat/verify.sh | tee labs/06-iptables-nat/expected/output.txt
-	@echo "✅ Done."
-lab06:
-	@echo "=== Running Lab 06: iptables NAT ==="
 	@bash labs/06-iptables-nat/apply.sh
+	@echo "✅ Done."
+
+lab10:
+	@echo "=== Running Lab 10: DNS BIND9 ==="
+	@bash labs/10-dns-bind9/verify.sh | tee labs/10-dns-bind9/expected/output.txt
+	@echo "✅ Done."
+
