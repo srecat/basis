@@ -1,0 +1,15 @@
+$TTL    604800
+@       IN      SOA     lan.hlab.lan. root.hlab.lan. (
+                              2         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+@       IN      NS      lan.hlab.lan.
+@       IN      A       10.10.20.3
+
+lan     IN      A       10.10.20.3
+dmz     IN      A       10.10.20.2
+gate    IN      A       10.10.20.1
+admin   IN      A       10.10.20.100

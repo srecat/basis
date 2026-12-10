@@ -1,0 +1,9 @@
+zone "hlab.lan" {
+    type master;
+    file "/etc/bind/db.hlab.lan";
+};
+
+zone "20.10.10.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.10.10.20";
+};
