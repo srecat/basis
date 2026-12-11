@@ -33,8 +33,9 @@ lab10:
 	@bash labs/10-dns-bind9/verify.sh | tee labs/10-dns-bind9/expected/output.txt
 	@echo "✅ Done."
 
-
-
+@echo "=== Running Lab 11: Samba Fileserver ==="
+	@bash labs/11-samba-fileserver/verify.sh | tee labs/11-samba-fileserver/expected/output.txt
+	@echo "✅ Done."
 
 
 
