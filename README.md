@@ -13,7 +13,7 @@
 - [x] 08. Chrony NTP
 - [x] 09. FTPS TLS
 - [x] 10. DNS BIND9
-- [ ] 11. Samba Fileserver
+- [x] 11. Samba Fileserver
 - [ ] 12. DMZ Architecture
 
 ### 🐍 Block 2: Python
