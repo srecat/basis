@@ -33,3 +33,12 @@ lab10:
 	@bash labs/10-dns-bind9/verify.sh | tee labs/10-dns-bind9/expected/output.txt
 	@echo "✅ Done."
 
+
+
+
+
+
+lab12:
+	@echo "=== Running Lab 12: DMZ Architecture ==="
+	@bash labs/12-dmz-architecture/verify.sh
+	@echo "✅ Done."
