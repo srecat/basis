@@ -18,8 +18,8 @@
 
 ### 🐍 Block 2: Python
 - [x] 13. Python Basics
-- [ ] 14. Functions & Modules
-- [ ] 15. Subprocess & OS
+- [x] 14. Functions & Modules
+- [x] 15. Subprocess & OS
 - [ ] 16. Regex & Parsing
 - [ ] 17. JSON & YAML
 - [ ] 18. File I/O & Pathlib

@@ -43,3 +43,13 @@ lab12:
 	@echo "=== Running Lab 12: DMZ Architecture ==="
 	@bash labs/12-dmz-architecture/verify.sh
 	@echo "✅ Done."
+
+lab13:
+	@echo "=== Running Lab 13: Python Basics ==="
+	@python3 labs/13-python-basics/hello.py
+	@echo "✅ Done."
+
+lab14:
+	@echo "=== Running Lab 14: Functions & Modules ==="
+	@cd labs/14-python-functions-modules && python3 main.py
+	@echo "✅ Done."
