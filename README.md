@@ -82,9 +82,9 @@
 - [ ] 65. Capstone
 
 ### ☁️ Block 8: Cloud
-- [ ] 66. IAM & CLI
-- [ ] 67. VPC & EC2
-- [ ] 68. S3 Storage
-- [ ] 69. Managed DB
-- [ ] 70. IaC
-- [ ] 71. Final Capstone
+- [zZ] 66. IAM & CLI
+- [zZ] 67. VPC & EC2
+- [zZ] 68. S3 Storage
+- [zZ] 69. Managed DB
+- [zZ] 70. IaC
+- [zZ] 71. Final Capstone

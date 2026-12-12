@@ -61,6 +61,12 @@ lab15:
 	@cd labs/15-python-subprocess-os && python3 os_info.py
 	@echo "✅ Done."
 
+lab16:
+	@echo "=== Running Lab 16: Regex & Parsing ==="
+	@cd labs/16-python-regex-parsing && python3 parse_logs.py
+	@echo "✅ Done."
+
 clean:
 	@rm -f labs/*/expected/output.txt
 	@echo "✅ Cleaned up expected outputs."
+
