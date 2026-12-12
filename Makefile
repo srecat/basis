@@ -66,6 +66,12 @@ lab16:
 	@cd labs/16-python-regex-parsing && python3 parse_logs.py
 	@echo "✅ Done."
 
+lab17:
+	@echo "=== Running Lab 17: JSON & YAML ==="
+	@cd labs/17-python-json-yaml && python3 parse_data.py
+	@echo "✅ Done."
+
+
 clean:
 	@rm -f labs/*/expected/output.txt
 	@echo "✅ Cleaned up expected outputs."
