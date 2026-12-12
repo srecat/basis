@@ -1,3 +1,5 @@
+.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 clean
+
 lab01:
 	@echo "=== Running Lab 01: Shell Basics ==="
 	@bash labs/01-shell-basics/run.sh | tee labs/01-shell-basics/expected/output.txt
@@ -33,11 +35,10 @@ lab10:
 	@bash labs/10-dns-bind9/verify.sh | tee labs/10-dns-bind9/expected/output.txt
 	@echo "✅ Done."
 
-@echo "=== Running Lab 11: Samba Fileserver ==="
+lab11:
+	@echo "=== Running Lab 11: Samba Fileserver ==="
 	@bash labs/11-samba-fileserver/verify.sh | tee labs/11-samba-fileserver/expected/output.txt
 	@echo "✅ Done."
-
-
 
 lab12:
 	@echo "=== Running Lab 12: DMZ Architecture ==="
@@ -53,3 +54,13 @@ lab14:
 	@echo "=== Running Lab 14: Functions & Modules ==="
 	@cd labs/14-python-functions-modules && python3 main.py
 	@echo "✅ Done."
+
+lab15:
+	@echo "=== Running Lab 15: Subprocess & OS ==="
+	@cd labs/15-python-subprocess-os && python3 check_disk.py
+	@cd labs/15-python-subprocess-os && python3 os_info.py
+	@echo "✅ Done."
+
+clean:
+	@rm -f labs/*/expected/output.txt
+	@echo "✅ Cleaned up expected outputs."
