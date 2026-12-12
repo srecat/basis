@@ -17,7 +17,7 @@
 - [x] 12. DMZ Architecture
 
 ### 🐍 Block 2: Python
-- [ ] 13. Python Basics
+- [x] 13. Python Basics
 - [ ] 14. Functions & Modules
 - [ ] 15. Subprocess & OS
 - [ ] 16. Regex & Parsing
