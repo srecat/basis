@@ -71,8 +71,13 @@ lab17:
 	@cd labs/17-python-json-yaml && python3 parse_data.py
 	@echo "✅ Done."
 
+lab18:
+	@echo "=== Running Lab 18: File I/O & Pathlib ==="
+	@cd labs/18-python-file-io-pathlib && python3 main.py
+	@echo "✅ Done."
 
 clean:
 	@rm -f labs/*/expected/output.txt
 	@echo "✅ Cleaned up expected outputs."
+
 
