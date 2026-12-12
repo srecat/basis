@@ -1,0 +1,10 @@
+{
+  "name": "admin",
+  "ip": "10.10.10.100",
+  "role": "control_node",
+  "services": [
+    "docker",
+    "k3s",
+    "prometheus"
+  ]
+}

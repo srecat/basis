@@ -1,0 +1,9 @@
+app_name: hlab_app
+version: 1.0
+database:
+  host: 10.10.20.3
+  port: 5432
+  name: mydb
+features:
+  enable_monitoring: true
+  debug_mode: false
