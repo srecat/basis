@@ -1,4 +1,4 @@
-.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 clean
+.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 lab16 lab17 lab18 lab19 lab20 lab21 lab22 lab23 lab24 clean
 
 lab01:
 	@echo "=== Running Lab 01: Shell Basics ==="
@@ -76,8 +76,36 @@ lab18:
 	@cd labs/18-python-file-io-pathlib && python3 main.py
 	@echo "✅ Done."
 
+lab19:
+	@echo "=== Running Lab 19: Requests API ==="
+	@cd labs/19-python-requests-api && python3 api_check.py
+	@echo "✅ Done."
+
+lab20:
+	@echo "=== Running Lab 20: Paramiko SSH ==="
+	@cd labs/20-python-paramiko-ssh && python3 ssh_connect.py
+	@echo "✅ Done."
+
+lab21:
+	@echo "=== Running Lab 21: Netmiko ==="
+	@cd labs/21-python-netmiko && python3 netmiko_test.py
+	@echo "✅ Done."
+
+lab22:
+	@echo "=== Running Lab 22: Argparse CLI ==="
+	@cd labs/22-python-argparse-cli && python3 checker.py -h
+	@echo "✅ Done."
+
+lab23:
+	@echo "=== Running Lab 23: Boto3 Cloud ==="
+	@cd labs/23-python-boto3-cloud && python3 aws_check.py
+	@echo "✅ Done."
+
+lab24:
+	@echo "=== Running Lab 24: Python Capstone ==="
+	@cd labs/24-python-capstone-reporter && python3 reporter.py
+	@echo "✅ Done."
+
 clean:
 	@rm -f labs/*/expected/output.txt
 	@echo "✅ Cleaned up expected outputs."
-
-
