@@ -23,12 +23,12 @@
 - [x] 16. Regex & Parsing
 - [x] 17. JSON & YAML
 - [x] 18. File I/O & Pathlib
-- [ ] 19. Requests API
-- [ ] 20. Paramiko SSH
-- [ ] 21. Netmiko
-- [ ] 22. Argparse CLI
-- [ ] 23. Boto3 Cloud
-- [ ] 24. Capstone Reporter
+- [x] 19. Requests API
+- [x] 20. Paramiko SSH
+- [x] 21. Netmiko
+- [x] 22. Argparse CLI
+- [x] 23. Boto3 Cloud
+- [x] 24. Capstone Reporter
 
 ### 🐳 Block 3: Docker
 - [ ] 25. Docker Basics
