@@ -31,7 +31,7 @@
 - [x] 24. Capstone Reporter
 
 ### 🐳 Block 3: Docker
-- [ ] 25. Docker Basics
+- [x] 25. Docker Basics
 - [ ] 26. Dockerfile
 - [ ] 27. Volumes & Networks
 - [ ] 28. Docker Compose

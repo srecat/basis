@@ -1,4 +1,4 @@
-.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 lab16 lab17 lab18 lab19 lab20 lab21 lab22 lab23 lab24 clean
+.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 lab16 lab17 lab18 lab19 lab20 lab21 lab22 lab23 lab24 lab25 clean
 
 lab01:
 	@echo "=== Running Lab 01: Shell Basics ==="
@@ -104,6 +104,11 @@ lab23:
 lab24:
 	@echo "=== Running Lab 24: Python Capstone ==="
 	@cd labs/24-python-capstone-reporter && python3 reporter.py
+	@echo "✅ Done."
+
+lab25:
+	@echo "=== Running Lab 25: Docker Basics ==="
+	@bash labs/25-docker-basics/verify.sh
 	@echo "✅ Done."
 
 clean:
