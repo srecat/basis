@@ -20,9 +20,9 @@
 - [x] 13. Python Basics
 - [x] 14. Functions & Modules
 - [x] 15. Subprocess & OS
-- [ ] 16. Regex & Parsing
-- [ ] 17. JSON & YAML
-- [ ] 18. File I/O & Pathlib
+- [x] 16. Regex & Parsing
+- [x] 17. JSON & YAML
+- [x] 18. File I/O & Pathlib
 - [ ] 19. Requests API
 - [ ] 20. Paramiko SSH
 - [ ] 21. Netmiko
