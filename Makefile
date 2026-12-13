@@ -1,4 +1,4 @@
-.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 lab16 lab17 lab18 lab19 lab20 lab21 lab22 lab23 lab24 lab25 clean
+.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 lab16 lab17 lab18 lab19 lab20 lab21 lab22 lab23 lab24 lab25 lab26 clean
 
 lab01:
 	@echo "=== Running Lab 01: Shell Basics ==="
@@ -109,6 +109,11 @@ lab24:
 lab25:
 	@echo "=== Running Lab 25: Docker Basics ==="
 	@bash labs/25-docker-basics/verify.sh
+	@echo "✅ Done."
+
+lab26:
+	@echo "=== Running Lab 26: Dockerfile ==="
+	@bash labs/26-dockerfile/verify.sh
 	@echo "✅ Done."
 
 clean:

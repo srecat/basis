@@ -32,7 +32,7 @@
 
 ### 🐳 Block 3: Docker
 - [x] 25. Docker Basics
-- [ ] 26. Dockerfile
+- [x] 26. Dockerfile
 - [ ] 27. Volumes & Networks
 - [ ] 28. Docker Compose
 - [ ] 29. Registry
