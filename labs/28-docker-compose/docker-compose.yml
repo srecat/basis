@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  web:
+    image: nginx:alpine
+    container_name: my_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html
+    networks:
+      - app_network
+    depends_on:
+      - db
+
+  db:
+    image: postgres:alpine
+    container_name: my_db
+    environment:
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: myapp
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - app_network
+
+volumes:
+  db_data:
+
+networks:
+  app_network:
+    driver: bridge
