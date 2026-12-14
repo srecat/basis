@@ -1,0 +1,28 @@
+# --- Этап 1: Сборка (builder) ---
+FROM python:3.11-slim as builder
+
+WORKDIR /app
+COPY app.py .
+
+# (Здесь мы могли бы собрать зависимости, но для простоты просто копируем)
+
+# --- Этап 2: Финальный легкий образ ---
+FROM python:3.11-alpine
+
+# Создаем непривилегированного пользователя (UID 1000)
+RUN adduser -D -u 1000 appuser
+
+WORKDIR /app
+
+# Копируем только необходимое из первого этапа
+COPY --from=builder /app/app.py .
+
+# Меняем владельца файлов на appuser
+RUN chown -R appuser:appuser /app
+
+# Переключаемся на непривилегированного пользователя
+USER appuser
+
+EXPOSE 8080
+
+CMD ["python3", "app.py"]
