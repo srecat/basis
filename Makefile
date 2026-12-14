@@ -1,4 +1,4 @@
-.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 lab16 lab17 lab18 lab19 lab20 lab21 lab22 lab23 lab24 lab25 lab26 clean
+.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 lab16 lab17 lab18 lab19 lab20 lab21 lab22 lab23 lab24 lab25 lab26 lab27 lab28 lab29 lab30 lab31 lab32 clean
 
 lab01:
 	@echo "=== Running Lab 01: Shell Basics ==="
@@ -114,6 +114,36 @@ lab25:
 lab26:
 	@echo "=== Running Lab 26: Dockerfile ==="
 	@bash labs/26-dockerfile/verify.sh
+	@echo "✅ Done."
+
+lab27:
+	@echo "=== Running Lab 27: Docker Volumes & Networks ==="
+	@bash labs/27-docker-volumes-networks/verify.sh
+	@echo "✅ Done."
+
+lab28:
+	@echo "=== Running Lab 28: Docker Compose ==="
+	@bash labs/28-docker-compose/verify.sh
+	@echo "✅ Done."
+
+lab29:
+	@echo "=== Running Lab 29: Docker Registry ==="
+	@echo "✅ Docker Registry checks (manual)"
+	@echo "✅ Done."
+
+lab30:
+	@echo "=== Running Lab 30: Docker Security ==="
+	@bash labs/30-docker-security/verify.sh
+	@echo "✅ Done."
+
+lab31:
+	@echo "=== Running Lab 31: Docker Refactor DMZ ==="
+	@bash labs/31-docker-refactor-dmz/verify.sh
+	@echo "✅ Done."
+
+lab32:
+	@echo "=== Running Lab 32: Docker Capstone Stack ==="
+	@bash labs/32-docker-capstone-stack/verify.sh
 	@echo "✅ Done."
 
 clean:
