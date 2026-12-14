@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: cap_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - cap_network
+
+  app:
+    build: ./app
+    container_name: cap_app
+    environment:
+      - FLASK_ENV=production
+    depends_on:
+      - db
+      - redis
+    networks:
+      - cap_network
+
+  db:
+    image: postgres:alpine
+    container_name: cap_db
+    environment:
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: mydb
+    volumes:
+      - cap_db_data:/var/lib/postgresql/data
+    networks:
+      - cap_network
+
+  redis:
+    image: redis:alpine
+    container_name: cap_redis
+    networks:
+      - cap_network
+
+volumes:
+  cap_db_data:
+
+networks:
+  cap_network:
+    driver: bridge
