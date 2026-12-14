@@ -34,11 +34,11 @@
 - [x] 25. Docker Basics
 - [x] 26. Dockerfile
 - [x] 27. Volumes & Networks
-- [ ] 28. Docker Compose
-- [ ] 29. Registry
-- [ ] 30. Security
-- [ ] 31. Refactor DMZ
-- [ ] 32. Capstone Stack
+- [x] 28. Docker Compose
+- [x] 29. Registry
+- [x] 30. Security
+- [x] 31. Refactor DMZ
+- [x] 32. Capstone Stack
 
 ### 🚀 Block 4: CI/CD
 - [ ] 33. GitHub Actions Basics
