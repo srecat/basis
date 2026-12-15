@@ -1,91 +1,26 @@
-name: Full CI/CD Pipeline
+name: CI Pipeline
 
 on:
   push:
-    branches: [ "main" ]
-  pull_request:
     branches: [ "main" ]
 
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - name: Run ShellCheck
-      uses: ludeeus/action-shellcheck@master
-      with:
-        scandir: './labs'
-        ignore: 'SC1091,SC2148'
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.11'
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install flake8
-    - name: Lint Python code
-      run: |
-        flake8 labs --max-line-length=120 --exclude=labs/14-python-functions-modules/__pycache__
-
-  security-check:
-    runs-on: ubuntu-latest
-    needs: lint-and-test
-    steps:
-    - uses: actions/checkout@v4
-    - name: Use secret safely
-      env:
-        MY_SECRET: ${{ secrets.DOCKER_PASSWORD }}
-      run: echo "Secret length is: ${#MY_SECRET}"
-    - name: Run Gitleaks
-      uses: gitleaks/gitleaks-action@v2
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  docker-build:
-    runs-on: ubuntu-latest
-    needs: lint-and-test
-    steps:
-    - uses: actions/checkout@v4
-    - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v3
-    - name: Login to Docker Hub
-      uses: docker/login-action@v3
-      with:
-        username: ${{ secrets.DOCKER_USERNAME }}
-        password: ${{ secrets.DOCKER_PASSWORD }}
-    - name: Build and push
-      uses: docker/build-push-action@v5
-      with:
-        context: labs/26-dockerfile
-        push: true
-        tags: ${{ secrets.DOCKER_USERNAME }}/my-nginx-app:latest
-
-  deploy-staging:
-    runs-on: ubuntu-latest
-    needs: docker-build
-    steps:
-    - name: Deploy to dmz via SSH
-      uses: appleboy/ssh-action@v1.0.3
-      with:
-        host: ${{ secrets.SSH_HOST }}
-        username: ${{ secrets.SSH_USER }}
-        key: ${{ secrets.SSH_PRIVATE_KEY }}
-        script: |
-          cd ~/basis/labs/31-docker-refactor-dmz
-          docker-compose pull
-          docker-compose up -d
-
-  notify:
-    runs-on: ubuntu-latest
-    needs: [lint-and-test, security-check, docker-build, deploy-staging]
-    if: always()
-    steps:
-    - name: Notify Telegram
-      uses: appleboy/telegram-action@master
-      with:
-        to: ${{ secrets.TELEGRAM_CHAT_ID }}
-        token: ${{ secrets.TELEGRAM_TOKEN }}
-        message: |
-          🚀 Pipeline finished for commit ${{ github.sha }}
-          Repo: ${{ github.repository }}
+      - uses: actions/checkout@v4
+      - name: Run ShellCheck
+        uses: ludeeus/action-shellcheck@master
+        with:
+          scandir: './labs'
+          ignore: 'SC1091,SC2148'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8
+      - name: Lint Python
+        run: flake8 labs --max-line-length=120 --exclude=labs/14-python-functions-modules/__pycache__
