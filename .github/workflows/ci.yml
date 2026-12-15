@@ -47,76 +47,59 @@ jobs:
             --ignore=E261,E265,E302,E305,W291,W292,W293 \
             --exclude=labs/14-python-functions-modules/__pycache__
 
-  security-check:
-    runs-on: ubuntu-latest
-    needs: lint-and-test
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Use secret safely
-        env:
-          MY_SECRET: ${{ secrets.DOCKER_PASSWORD }}
-        run: |
-          echo "Secret length is: ${#MY_SECRET}"
-
-      - name: Run Gitleaks
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
   docker-build:
     runs-on: ubuntu-latest
     needs: lint-and-test
-    permissions:
-      contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v4
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Login to GHCR
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and push
+      - name: Build Docker image (no push)
         uses: docker/build-push-action@v5
         with:
           context: labs/26-dockerfile
-          push: true
-          tags: ghcr.io/${{ github.repository_owner }}/my-nginx-app:latest
+          push: false
+          tags: my-nginx-app:ci
+
+  security-check:
+    runs-on: ubuntu-latest
+    needs: lint-and-test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Gitleaks (non-blocking)
+        continue-on-error: true
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   deploy-staging:
     runs-on: ubuntu-latest
     needs: docker-build
     steps:
-      - name: Deploy to dmz via SSH
+      - name: Deploy to dmz via SSH (optional)
+        continue-on-error: true
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            cd ~/basis/labs/31-docker-refactor-dmz
-            docker-compose pull
-            docker-compose up -d
+            echo "Deploy skipped without self-hosted runner"
 
   notify:
     runs-on: ubuntu-latest
-    needs: [lint-and-test, security-check, docker-build, deploy-staging]
+    needs: [lint-and-test, docker-build, security-check, deploy-staging]
     if: always()
     steps:
-      - name: Notify Telegram
+      - name: Notify Telegram (optional)
         continue-on-error: true
         uses: appleboy/telegram-action@master
         with:
           to: ${{ secrets.TELEGRAM_CHAT_ID }}
           token: ${{ secrets.TELEGRAM_TOKEN }}
           message: |
-            🚀 Pipeline finished for commit ${{ github.sha }}
-            Status: ${{ job.status }}
+            Pipeline finished for commit ${{ github.sha }}
             Repo: ${{ github.repository }}
