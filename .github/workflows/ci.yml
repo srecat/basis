@@ -1,4 +1,4 @@
-name: CI Pipeline with Docker Build
+name: CI Pipeline
 
 on:
   push:
@@ -30,7 +30,7 @@ jobs:
 
   docker-build:
     runs-on: ubuntu-latest
-    needs: lint-and-test # Запускается только если линтеры прошли
+    needs: lint-and-test
     steps:
     - uses: actions/checkout@v4
     - name: Set up Docker Buildx
@@ -46,3 +46,19 @@ jobs:
         context: labs/26-dockerfile
         push: true
         tags: ${{ secrets.DOCKER_USERNAME }}/my-nginx-app:latest
+
+  security-check:
+    runs-on: ubuntu-latest
+    needs: lint-and-test
+    steps:
+    - uses: actions/checkout@v4
+    - name: Use secret safely (masked in logs)
+      env:
+        MY_SECRET: ${{ secrets.DOCKER_PASSWORD }}
+      run: |
+        echo "Secret length is: ${#MY_SECRET}"
+        echo "✅ Secret was used safely"
+    - name: Run Gitleaks (secret scanner)
+      uses: gitleaks/gitleaks-action@v2
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
