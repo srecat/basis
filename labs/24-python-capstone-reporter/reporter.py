@@ -1,6 +1,5 @@
 import paramiko
 import requests
-import json
 
 # --- НАСТРОЙКИ ---
 SERVERS = [

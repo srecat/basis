@@ -1,5 +1,4 @@
 from netmiko import ConnectHandler
-import time
 
 # Настройки для подключения к MikroTik
 # (Замени 10.10.10.1 на IP твоего MikroTik, а логин/пароль — на свои)
