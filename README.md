@@ -41,12 +41,12 @@
 - [x] 32. Capstone Stack
 
 ### 🚀 Block 4: CI/CD
-- [ ] 33. GitHub Actions Basics
-- [ ] 34. Linting & Testing
-- [ ] 35. Docker Build & Push
-- [ ] 36. Secrets Management
-- [ ] 37. Deploy Staging
-- [ ] 38. Full Pipeline
+- [x] 33. GitHub Actions Basics
+- [x] 34. Linting & Testing
+- [x] 35. Docker Build & Push
+- [x] 36. Secrets Management
+- [x] 37. Deploy Staging
+- [x] 38. Full Pipeline
 
 ### ⚙️ Block 5: Ansible & Terraform
 - [ ] 39. Ansible Basics
