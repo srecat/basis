@@ -33,14 +33,14 @@ jobs:
     needs: lint-and-test
     steps:
     - uses: actions/checkout@v4
-    - name: Run Gitleaks (secret scanner)
-      uses: gitleaks/gitleaks-action@v2
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     - name: Use secret safely
       env:
         MY_SECRET: ${{ secrets.DOCKER_PASSWORD }}
       run: echo "Secret length is: ${#MY_SECRET}"
+    - name: Run Gitleaks
+      uses: gitleaks/gitleaks-action@v2
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   docker-build:
     runs-on: ubuntu-latest
@@ -88,5 +88,4 @@ jobs:
         token: ${{ secrets.TELEGRAM_TOKEN }}
         message: |
           🚀 Pipeline finished for commit ${{ github.sha }}
-          Status: ${{ job.status }}
           Repo: ${{ github.repository }}
