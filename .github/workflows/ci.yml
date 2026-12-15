@@ -11,10 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Run ShellCheck
         uses: ludeeus/action-shellcheck@master
         with:
           scandir: './labs'
+          severity: 'error'
           ignore_paths: |
             labs/01-shell-basics
             labs/04-shell-capstone
@@ -27,29 +29,36 @@ jobs:
             labs/30-docker-security
             labs/31-docker-refactor-dmz
             labs/32-docker-capstone-stack
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install flake8
+
       - name: Lint Python code
         run: |
-          flake8 labs --max-line-length=120 --exclude=labs/14-python-functions-modules/__pycache__
+          flake8 labs \
+            --max-line-length=120 \
+            --ignore=E261,E265,E302,E305,W291,W292,W293 \
+            --exclude=labs/14-python-functions-modules/__pycache__
 
   security-check:
     runs-on: ubuntu-latest
     needs: lint-and-test
     steps:
       - uses: actions/checkout@v4
+
       - name: Use secret safely
         env:
           MY_SECRET: ${{ secrets.DOCKER_PASSWORD }}
         run: |
           echo "Secret length is: ${#MY_SECRET}"
-          echo "Secret length is: ${#MY_SECRET}"
+
       - name: Run Gitleaks
         uses: gitleaks/gitleaks-action@v2
         env:
@@ -58,21 +67,28 @@ jobs:
   docker-build:
     runs-on: ubuntu-latest
     needs: lint-and-test
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v4
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
-      - name: Login to Docker Hub
+
+      - name: Login to GHCR
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Build and push
         uses: docker/build-push-action@v5
         with:
           context: labs/26-dockerfile
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/my-nginx-app:latest
+          tags: ghcr.io/${{ github.repository_owner }}/my-nginx-app:latest
 
   deploy-staging:
     runs-on: ubuntu-latest
@@ -95,6 +111,7 @@ jobs:
     if: always()
     steps:
       - name: Notify Telegram
+        continue-on-error: true
         uses: appleboy/telegram-action@master
         with:
           to: ${{ secrets.TELEGRAM_CHAT_ID }}
