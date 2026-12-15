@@ -1,4 +1,4 @@
-.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 lab16 lab17 lab18 lab19 lab20 lab21 lab22 lab23 lab24 lab25 lab26 lab27 lab28 lab29 lab30 lab31 lab32 clean
+.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 lab16 lab17 lab18 lab19 lab20 lab21 lab22 lab23 lab24 lab25 lab26 lab27 lab28 lab29 lab30 lab31 lab32 lab33 lab34 lab35 lab36 lab37 lab38 clean
 
 lab01:
 	@echo "=== Running Lab 01: Shell Basics ==="
@@ -144,6 +144,36 @@ lab31:
 lab32:
 	@echo "=== Running Lab 32: Docker Capstone Stack ==="
 	@bash labs/32-docker-capstone-stack/verify.sh
+	@echo "✅ Done."
+
+lab33:
+	@echo "=== Running Lab 33: GitHub Actions Basics ==="
+	@bash labs/33-cicd-github-actions-basics/verify.sh
+	@echo "✅ Done."
+
+lab34:
+	@echo "=== Running Lab 34: Linting & Testing ==="
+	@bash labs/34-cicd-linting-testing/verify.sh
+	@echo "✅ Done."
+
+lab35:
+	@echo "=== Running Lab 35: Docker Build & Push ==="
+	@bash labs/35-cicd-docker-build-push/verify.sh
+	@echo "✅ Done."
+
+lab36:
+	@echo "=== Running Lab 36: Secrets Management ==="
+	@bash labs/36-cicd-secrets-management/verify.sh
+	@echo "✅ Done."
+
+lab37:
+	@echo "=== Running Lab 37: Deploy Staging ==="
+	@bash labs/37-cicd-deploy-staging/verify.sh
+	@echo "✅ Done."
+
+lab38:
+	@echo "=== Running Lab 38: Full Pipeline ==="
+	@bash labs/38-cicd-full-pipeline/verify.sh
 	@echo "✅ Done."
 
 clean:
