@@ -1,0 +1,17 @@
+---
+- name: Check servers and create marker file
+  hosts: servers
+
+  tasks:
+    - name: Get uptime
+      command: uptime
+      register: uptime_result
+
+    - name: Show uptime
+      debug:
+        msg: "Uptime on {{ inventory_hostname }}: {{ uptime_result.stdout }}"
+
+    - name: Create a test file
+      file:
+        path: /tmp/ansible_test.txt
+        state: touch

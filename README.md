@@ -49,7 +49,7 @@
 - [x] 38. Full Pipeline
 
 ### ⚙️ Block 5: Ansible & Terraform
-- [ ] 39. Ansible Basics
+- [x] 39. Ansible Basics
 - [ ] 40. Playbooks
 - [ ] 41. Roles & Templates
 - [ ] 42. Vault
