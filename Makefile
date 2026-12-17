@@ -1,4 +1,4 @@
-.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 lab16 lab17 lab18 lab19 lab20 lab21 lab22 lab23 lab24 lab25 lab26 lab27 lab28 lab29 lab30 lab31 lab32 lab33 lab34 lab35 lab36 lab37 lab38 lab39 lab40 clean
+.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 lab16 lab17 lab18 lab19 lab20 lab21 lab22 lab23 lab24 lab25 lab26 lab27 lab28 lab29 lab30 lab31 lab32 lab33 lab34 lab35 lab36 lab37 lab38 lab39 lab40 lab41 lab42 lab43 clean
 
 lab01:
 	@echo "=== Running Lab 01: Shell Basics ==="
@@ -184,6 +184,21 @@ lab39:
 lab40:
 	@echo "=== Running Lab 40: Ansible Playbooks ==="
 	@cd labs/40-ansible-playbooks && ./verify.sh
+	@echo "✅ Done."
+
+lab41:
+	@echo "=== Running Lab 41: Ansible Roles & Templates ==="
+	@cd labs/41-ansible-roles-templates && ./verify.sh
+	@echo "✅ Done."
+
+lab42:
+	@echo "=== Running Lab 42: Ansible Vault ==="
+	@cd labs/42-ansible-vault && ./verify.sh
+	@echo "✅ Done."
+
+lab43:
+	@echo "=== Running Lab 43: Ansible Refactor DMZ ==="
+	@cd labs/43-ansible-refactor-dmz && ./verify.sh
 	@echo "✅ Done."
 
 clean:
