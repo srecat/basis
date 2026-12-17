@@ -50,7 +50,7 @@
 
 ### ⚙️ Block 5: Ansible & Terraform
 - [x] 39. Ansible Basics
-- [ ] 40. Playbooks
+- [x] 40. Playbooks
 - [ ] 41. Roles & Templates
 - [ ] 42. Vault
 - [ ] 43. Refactor DMZ

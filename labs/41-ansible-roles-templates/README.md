@@ -1,1 +1,14 @@
-# 41-ansible-roles-templates
+# Lab 41: Ansible Roles & Templates
+
+## Цель
+Научиться создавать переиспользуемые роли Ansible и шаблоны Jinja2.
+
+## Что было сделано
+1. Создана роль `nginx` со структурой:
+   - `defaults/main.yml` — переменные по умолчанию
+   - `tasks/main.yml` — задачи установки и настройки
+   - `templates/nginx.conf.j2` — шаблон конфига
+   - `handlers/main.yml` — reload nginx
+2. Написан `site.yml`, который применяет роль к группе `servers`.
+3. Проверено переопределение переменных через `site-custom.yml` (порт 8080).
+4. Проверена идемпотентность: повторный запуск — все шаги `ok`.

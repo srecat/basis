@@ -1,0 +1,9 @@
+---
+- name: Configure web servers with custom nginx port
+  hosts: servers
+  become: yes
+  roles:
+    - role: nginx
+      vars:
+        nginx_port: 8080
+        nginx_server_name: "hlab.local"
