@@ -1,0 +1,12 @@
+---
+- name: Configure DNS on lan
+  hosts: lan
+  become: yes
+  roles:
+    - dns
+
+- name: Configure Samba on lan
+  hosts: lan
+  become: yes
+  roles:
+    - samba

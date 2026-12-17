@@ -1,0 +1,24 @@
+---
+- name: Install samba
+  apt:
+    name: samba
+    state: present
+    update_cache: yes
+
+- name: Create samba directory
+  file:
+    path: /srv/samba/public
+    state: directory
+    mode: '0777'
+
+- name: Deploy smb.conf
+  template:
+    src: smb.conf.j2
+    dest: /etc/samba/smb.conf
+  notify: restart samba
+
+- name: Ensure samba is running
+  service:
+    name: smbd
+    state: started
+    enabled: yes
