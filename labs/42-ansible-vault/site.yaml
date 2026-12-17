@@ -1,0 +1,15 @@
+---
+- name: Use vault secrets
+  hosts: servers
+  become: yes
+  vars_files:
+    - secrets.yml
+  tasks:
+    - name: Show that secret is available (without revealing it)
+      debug:
+        msg: "DB password length is {{ db_password | length }}"
+    
+    - name: Create a marker file with API key length
+      copy:
+        content: "API key length: {{ api_key | length }}\n"
+        dest: /tmp/vault_test.txt
