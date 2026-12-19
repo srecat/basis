@@ -61,18 +61,18 @@
 - [x] 48. IaC Capstone
 
 ### ☸️ Block 6: Kubernetes
-- [ ] 49. K8s Basics
-- [ ] 50. Pods & Deployments
-- [ ] 51. Services & Ingress
-- [ ] 52. ConfigMaps & Secrets
-- [ ] 53. Volumes & PV
-- [ ] 54. Helm Basics
-- [ ] 55. Helm Advanced
-- [ ] 56. StatefulSets
-- [ ] 57. RBAC & Security
-- [ ] 58. Networking CNI
-- [ ] 59. Monitoring
-- [ ] 60. Capstone
+- [0] 49. K8s Basics
+- [0] 50. Pods & Deployments
+- [0] 51. Services & Ingress
+- [0] 52. ConfigMaps & Secrets
+- [0] 53. Volumes & PV
+- [0] 54. Helm Basics
+- [0] 55. Helm Advanced
+- [0] 56. StatefulSets
+- [0] 57. RBAC & Security
+- [0] 58. Networking CNI
+- [0] 59. Monitoring
+- [0] 60. Capstone
 
 ### 📊 Block 7: Monitoring
 - [ ] 61. Prometheus
