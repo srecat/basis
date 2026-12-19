@@ -1,4 +1,4 @@
-.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 lab16 lab17 lab18 lab19 lab20 lab21 lab22 lab23 lab24 lab25 lab26 lab27 lab28 lab29 lab30 lab31 lab32 lab33 lab34 lab35 lab36 lab37 lab38 lab39 lab40 lab41 lab42 lab43 clean
+.PHONY: lab01 lab02 lab03 lab04 lab05 lab06 lab10 lab11 lab12 lab13 lab14 lab15 lab16 lab17 lab18 lab19 lab20 lab21 lab22 lab23 lab24 lab25 lab26 lab27 lab28 lab29 lab30 lab31 lab32 lab33 lab34 lab35 lab36 lab37 lab38 lab39 lab40 lab41 lab42 lab43 lab44 lab45 clean
 
 lab01:
 	@echo "=== Running Lab 01: Shell Basics ==="
@@ -199,6 +199,16 @@ lab42:
 lab43:
 	@echo "=== Running Lab 43: Ansible Refactor DMZ ==="
 	@cd labs/43-ansible-refactor-dmz && ./verify.sh
+	@echo "✅ Done."
+
+lab44:
+	@echo "=== Running Lab 44: Terraform Basics ==="
+	@cd labs/44-terraform-basics && ./verify.sh
+	@echo "✅ Done."
+
+lab45:
+	@echo "=== Running Lab 45: Terraform State & Modules ==="
+	@cd labs/45-terraform-state-modules && ./verify.sh
 	@echo "✅ Done."
 
 clean:
