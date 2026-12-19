@@ -51,14 +51,14 @@
 ### ⚙️ Block 5: Ansible & Terraform
 - [x] 39. Ansible Basics
 - [x] 40. Playbooks
-- [ ] 41. Roles & Templates
-- [ ] 42. Vault
-- [ ] 43. Refactor DMZ
-- [ ] 44. Terraform Basics
-- [ ] 45. State & Modules
-- [ ] 46. Proxmox
-- [ ] 47. Cloud
-- [ ] 48. IaC Capstone
+- [x] 41. Roles & Templates
+- [x] 42. Vault
+- [x] 43. Refactor DMZ
+- [x] 44. Terraform Basics
+- [x] 45. State & Modules
+- [x] 46. Proxmox
+- [x] 47. Cloud
+- [x] 48. IaC Capstone
 
 ### ☸️ Block 6: Kubernetes
 - [ ] 49. K8s Basics
