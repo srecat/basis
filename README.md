@@ -75,7 +75,7 @@
 - [0] 60. Capstone
 
 ### 📊 Block 7: Monitoring
-- [ ] 61. Prometheus
+- [x] 61. Prometheus
 - [ ] 62. Grafana
 - [ ] 63. Alertmanager
 - [ ] 64. Loki
