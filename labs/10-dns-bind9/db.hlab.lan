@@ -13,3 +13,6 @@ lan     IN      A       10.10.20.3
 dmz     IN      A       10.10.20.2
 gate    IN      A       10.10.20.1
 admin   IN      A       10.10.20.100
+k3sm    IN      A       10.10.20.30
+k3sw1   IN      A       10.10.20.31
+k3sw2   IN      A       10.10.20.32

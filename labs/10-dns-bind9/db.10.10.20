@@ -12,3 +12,6 @@ $TTL    604800
 2       IN      PTR     dmz.hlab.lan.
 1       IN      PTR     gate.hlab.lan.
 100     IN      PTR     admin.hlab.lan.
+30   IN  PTR  k3sm.hlab.lan.
+31   IN  PTR  k3sw1.hlab.lan.
+32   IN  PTR  k3sw2.hlab.lan.
