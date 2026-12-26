@@ -10,9 +10,9 @@
 - admin: 127.0.1.1
 
 ## Open Ports (nmap, quick)
-Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-26 07:12 UTC
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-26 07:15 UTC
 Nmap scan report for gate (10.10.20.1)
-Host is up (0.0010s latency).
+Host is up (0.00060s latency).
 Not shown: 97 closed ports
 PORT     STATE SERVICE
 22/tcp   open  ssh
@@ -20,7 +20,7 @@ PORT     STATE SERVICE
 9100/tcp open  jetdirect
 
 Nmap scan report for dmz (10.10.20.2)
-Host is up (0.0010s latency).
+Host is up (0.0014s latency).
 Not shown: 97 closed ports
 PORT     STATE SERVICE
 22/tcp   open  ssh
@@ -28,7 +28,7 @@ PORT     STATE SERVICE
 9100/tcp open  jetdirect
 
 Nmap scan report for lan (10.10.20.3)
-Host is up (0.0010s latency).
+Host is up (0.0014s latency).
 Not shown: 94 closed ports
 PORT     STATE SERVICE
 22/tcp   open  ssh
@@ -39,32 +39,32 @@ PORT     STATE SERVICE
 9100/tcp open  jetdirect
 
 Nmap scan report for k3sm (10.10.20.30)
-Host is up (0.00094s latency).
+Host is up (0.0014s latency).
 Not shown: 99 closed ports
 PORT   STATE SERVICE
 22/tcp open  ssh
 
 Nmap scan report for k3sw1 (10.10.20.31)
-Host is up (0.00088s latency).
+Host is up (0.0013s latency).
 Not shown: 99 closed ports
 PORT   STATE SERVICE
 22/tcp open  ssh
 
 Nmap scan report for k3sw2 (10.10.20.32)
-Host is up (0.00097s latency).
+Host is up (0.0012s latency).
 Not shown: 99 closed ports
 PORT   STATE SERVICE
 22/tcp open  ssh
 
 Nmap scan report for admin (10.10.20.100)
-Host is up (0.0010s latency).
+Host is up (0.0013s latency).
 Not shown: 97 closed ports
 PORT     STATE SERVICE
 22/tcp   open  ssh
 3000/tcp open  ppp
 9100/tcp open  jetdirect
 
-Nmap done: 7 IP addresses (7 hosts up) scanned in 0.11 seconds
+Nmap done: 7 IP addresses (7 hosts up) scanned in 0.12 seconds
 
 ## systemd units (admin)
   UNIT                        LOAD   ACTIVE SUB     DESCRIPTION
@@ -101,16 +101,16 @@ LOAD   = Reflects whether the unit definition was properly loaded.
 ## Docker containers (admin)
 NAMES        IMAGE                     STATUS          PORTS
 grafana      grafana/grafana:11.1.0    Up 5 days       0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
-prometheus   prom/prometheus:v2.53.0   Up 13 seconds   0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+prometheus   prom/prometheus:v2.53.0   Up 10 seconds   0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
 
 ## Users with sudo
 sudo:x:27:kura,cat
 
 ## Monitoring targets
-10.10.20.100:9100 up
-10.10.20.1:9100 unknown
-10.10.20.2:9100 up
-10.10.20.3:9100 unknown
-10.10.20.30:9100 down
-10.10.20.31:9100 down
+10.10.20.1:9100 up
+10.10.20.2:9100 unknown
+10.10.20.3:9100 up
+10.10.20.30:9100 unknown
+10.10.20.31:9100 unknown
 10.10.20.32:9100 unknown
+10.10.20.100:9100 unknown
