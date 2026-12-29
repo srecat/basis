@@ -29,3 +29,6 @@
   - Причина: Docker executor не пробрасывает `--add-host` в дочерние контейнеры джоб.
   - Решение: `extra_hosts = ["gitlab.hlab.lan:10.10.10.40"]` в `[runners.docker]` `config.toml` + `docker restart gitlab-runner`.
 - **`initial_root_password` удалён** — сброс через `gitlab-rake "gitlab:password:reset[root]"`.
+
+## Скриншоты
+- Pipeline #1 Passed: `docs/screenshots/pipeline-extra03.png`
